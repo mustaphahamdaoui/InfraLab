@@ -20,10 +20,10 @@ Practical troubleshooting and reliability work on my existing [InfraLab homelab]
 
 **Backup — `cp -a`**
 
-![Nginx configuration and site backup](../evidence/week-04/backup.png)
+![Nginx configuration and site backup](../evidence/backup.png)
 
 **Monitoring — healthy output and Cron execution**
 
-![Healthy Bash checks and scheduled Cron execution](../evidence/week-04/monitoring-cron.png)
+![Healthy Bash checks and scheduled Cron execution](../evidence/monitoring-cron.png)
 
 </details>
