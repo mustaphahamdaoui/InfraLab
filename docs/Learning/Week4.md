@@ -16,14 +16,14 @@ Practical troubleshooting and reliability work on my existing [InfraLab homelab]
 
 **Routing — `ip route get`**
 
-![Routing investigation with IP addresses hidden](../assets/week-04/routing-redacted.png)
+![Routing investigation with IP addresses hidden](../evidence/routing-redacted.png)
 
 **Backup — `cp -a`**
 
-![Nginx configuration and site backup](../assets/week-04/backup.png)
+![Nginx configuration and site backup](../evidence/week-04/backup.png)
 
 **Monitoring — healthy output and Cron execution**
 
-![Healthy Bash checks and scheduled Cron execution](../assets/week-04/monitoring-cron.png)
+![Healthy Bash checks and scheduled Cron execution](../evidence/week-04/monitoring-cron.png)
 
 </details>
