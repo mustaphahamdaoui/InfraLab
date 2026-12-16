@@ -1,10 +1,20 @@
 # Homelab
 
-A personal infrastructure project built around a physical Ubuntu server. My goal is to host an application on my own infrastructure and learn how to deploy, operate, troubleshoot and improve it.
+A physical Ubuntu server for hosting applications and learning how to operate the infrastructure behind them. The last documented setup was a local test site; a full application and database are planned.
 
-![Physical server](docs/evidence/Server.jpg)
+## Technical work
 
-## Infrastructure
+| Area | Work documented so far |
+| --- | --- |
+| [Networking](networking/README.md) | DHCP reservation, routing checks, firewall diagnosis, TCP and TLS tests |
+| [Linux](docs/Learning/Week2.md) | SSH, permissions, systemd services, logs and port-conflict investigation |
+| [Web services](nginx/infralab.conf) | Nginx site, HTTP-to-HTTPS redirect and self-signed TLS |
+| [Health checks](scripts/health-check.sh) | Bash prototype for service and HTTPS checks |
+| [Backup and recovery](docs/Learning/Week4.md) | Configuration backup and isolated restore test |
+
+These are historical lab results from October 2026; the current running configuration has not yet been revalidated. Some troubleshooting exercises were guided or used injected faults, as noted in the linked reports.
+
+## Architecture
 
 ```text
              Internet
@@ -19,30 +29,14 @@ A personal infrastructure project built around a physical Ubuntu server. My goal
                    Static test page
 ```
 
-The existing lab was last documented in October 2026. It includes a local Nginx site, HTTPS using a self-signed certificate, SSH access, firewall rules and a Bash health-check script. I have not yet revalidated the running setup.
+[Infrastructure details](docs/INFRASTRUCTURE.md) · [Physical server photo](docs/evidence/Server.jpg)
 
-## Project status
+## Current milestone: networking
 
-| Component | Status |
-| --- | --- |
-| Physical server and local network | Previously set up; revalidation pending |
-| HTTP/HTTPS test site | Previously tested; revalidation pending |
-| Health-check script | Previous prototype; revalidation pending |
-| Application and database | Planned |
-| Repeatable deployment, monitoring and backups | Planned |
+Revalidate the network and service baseline, analyse real traffic, and document useful findings in [networking/](networking/README.md). Then consolidate Linux administration and deploy an application with persistent data.
 
-## Technical work
+[Project plan](ROADMAP.md) · [Previous learning records](docs/Learning/) · [Troubleshooting drills](drills/)
 
-- [Infrastructure and configuration details](docs/INFRASTRUCTURE.md)
-- [Nginx configuration](nginx/infralab.conf)
-- [Health-check script](scripts/health-check.sh)
-- [Troubleshooting exercises](drills/)
-- [Earlier experiments and evidence](docs/Learning/)
+## About
 
-The earlier records include firewall connectivity problems, a redirect loop, a port conflict and service health-check tests. Some faults were deliberately injected for training; the records describe the assistance used.
-
-## Next milestone
-
-Revalidate network connectivity and the existing services, then deploy a small application with persistent data on the same server. The [project plan](ROADMAP.md) describes how the infrastructure will develop from there.
-
-I'm a computer science bachelor's student in Brussels, preparing for an IT internship in February 2028. This is a learning environment, not a production service. AI is used for learning support and documentation; technical results are only reported when supported by lab evidence.
+Computer science bachelor's student in Brussels, preparing for an IT internship in February 2028. This is a local learning environment, not production infrastructure. AI is used for learning support and documentation; technical results are based on lab evidence.
