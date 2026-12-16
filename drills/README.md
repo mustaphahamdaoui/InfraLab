@@ -1,10 +1,8 @@
-### Practical Drills
+# Fault-injection drills
 
-The **drills/** directory contains hands-on Linux administration and infrastructure troubleshooting exercises performed in my physical Ubuntu Server homelab.
-Each drill focuses on a specific technical challenge, following a structured engineering approach:
+These two scripts were generated with AI for October 2026 training on the local Nginx setup. They are retained for reproducibility, not presented as scripts I authored independently.
 
-**Understand → Investigate → Diagnose → Fix → Verify → Document**
+- [Permissions exercise](01-permissions-drill.sh) — see [investigation](../incidents/unreadable-page.md).
+- [Redirect loop exercise](02-redirect-loop-drill.sh) — see [investigation](../incidents/redirect-loop.md).
 
-The objective is to develop independent troubleshooting skills, understand system behavior, and build practical experience through controlled experiments.
-
-**The focus is not on memorizing commands, but on understanding problems and verifying solutions.**
+Review the code and recovery procedure before execution. These scripts can change files and service configuration; use only in an isolated disposable test environment, not on the active server during the networking phase.
