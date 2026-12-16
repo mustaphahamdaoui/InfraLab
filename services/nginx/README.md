@@ -1,10 +1,12 @@
 # Nginx
 
-October 2026
+October 2026 — local static website, not yet retested.
 
-I configured a named virtual host for infra.test on Ubuntu. The Windows hosts file mapped that name to the server's LAN address. This was not a dedicated DNS service.
+I configured a named virtual host for infra.test. The Windows hosts file mapped the name to the server's LAN address; this was not a dedicated DNS service.
 
-The [saved configuration](infralab.conf) redirects HTTP on port 80 to HTTPS on port 443 and serves a [static page](index.html). I used a self-signed certificate with DNS:infra.test in its SAN. The private key was kept on the server.
+The saved configuration redirects HTTP on port 80 to HTTPS on port 443 and serves a static page. The self-signed certificate has DNS:infra.test in its SAN. The private key stayed on the server.
+
+[Configuration](infralab.conf) · [Static page](index.html)
 
 ## Tests from Windows
 
@@ -15,10 +17,16 @@ The [saved configuration](infralab.conf) redirects HTTP on port 80 to HTTPS on p
 | curl.exe --cacert ... https://infra.test | Expected HTML |
 | curl.exe -L --cacert ... http://infra.test | Redirect followed and page returned |
 
-[Virtual host](evidence/virtual-host.png) · [Certificate](evidence/certificate.png) · [HTTPS verification](evidence/https-verification.png) · [Redirect test](evidence/redirect-test.png)
-
 I copied only the public certificate to Windows with SCP. Supplying it to curl did not install it as trusted system-wide. I also corrected a deliberately incorrect hosts entry during an exercise.
 
-[Redirect loop investigation](redirect-loop.md)
+## Troubleshooting: redirect loop
 
-This is still a static test site, not a reverse proxy to a working backend. The live configuration and certificate need checking again.
+The site did not load correctly. HTTP redirected to HTTPS, and the HTTPS server block redirected back to HTTP. I removed the second redirect. I reported recovery but did not save a final end-to-end curl test. The fault was introduced with an AI-generated practice script.
+
+In a separate permissions exercise I spent about 40 minutes checking DNS, ports and certificates without finding the cause. The file permissions problem was later explained to me; I did not solve it independently.
+
+![HTTPS verification from the original setup](evidence/https-verification.png)
+
+[Nginx evidence](evidence/)
+
+Next I need to check the live configuration and certificate. This is not yet a reverse proxy for an application.

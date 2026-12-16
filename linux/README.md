@@ -1,24 +1,23 @@
 # Linux
 
-October 2026
+October 2026 — previous lab exercises, pending revalidation.
 
-I used SSH from Windows to manage the Ubuntu server. I looked at ssh.service and ssh.socket to understand why a service can start on demand.
+## Administration
 
-[SSH socket output](evidence/ssh-socket.png)
+I used SSH from Windows to manage Ubuntu and inspected ssh.service and ssh.socket to understand socket activation.
 
-## Permissions
+I created a test user (labreader) and group (devs) for a root-owned directory at /srv/infralab-share. The directory mode was 750 and the test file mode was 640. I confirmed the test user could read it while my normal account could not. I did not repeat the final write-denial test.
 
-I created a test user (labreader) and group (devs) for a root-owned directory at /srv/infralab-share. The directory mode was 750 and the test file mode was 640. I confirmed the test user could read the file and my normal account could not. I did not repeat the final write-denial test.
+I investigated a systemd 200/CHDIR error, restored a missing ExecStart and removed an incorrect WorkingDirectory override. I also inspected Nginx logs and journalctl, found a CPU-intensive test process with ps and top (it timed out before I stopped it), and removed a 1 GiB test file in /var/tmp. Disk usage returned to about 8 GiB used on the root filesystem.
 
-[Group access test](evidence/group-access.png)
+## Troubleshooting: port conflict
 
-## Services, logs and resources
+A temporary service reported Address already in use on 127.0.0.1:18765. I used `ss`, `ps` and `systemctl status` with the PID to find the unit owning the listening python3 process.
 
-- Investigated a systemd 200/CHDIR error in a test service. Restored a missing ExecStart and removed the incorrect WorkingDirectory override.
-- Used Nginx access/error logs and journalctl to inspect service behavior.
-- Used ps and top to identify a CPU-intensive test process; it timed out before I stopped it.
-- Found and removed a 1 GiB test file in /var/tmp. Disk usage returned to about 8 GiB used on the root filesystem.
+I stopped the conflicting temporary unit, started the reporting service and verified the expected listener.
 
-[Port conflict investigation](port-conflict.md)
+The fault was created by an AI-generated training script and I received help during parts of the diagnosis. I want to repeat this independently.
 
-These are earlier learning exercises, not a fresh audit of the server. I will revisit them during Linux administration.
+![Recovered listener](evidence/port-recovered.png)
+
+[Linux evidence](evidence/)

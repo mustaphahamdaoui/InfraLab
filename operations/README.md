@@ -1,27 +1,23 @@
 # Operations
 
-October 2026
+October 2026 — previous lab results.
 
 ## Health checks
 
-I worked on a Bash script to check HTTPS, the expected page content and the state of Nginx, SSH and Cron.
+I worked on a Bash script to check HTTPS, page content and the state of Nginx, SSH and Cron. I tested earlier versions by stopping Nginx, requesting a missing URL and temporarily moving the index file. In the last test Nginx stayed active but HTTPS returned 403. Restoring the file returned the check to OK without restarting Nginx.
 
-[Saved script](health-check.sh)
+I scheduled a five-check script every 15 minutes using Cron and checked its execution in journalctl.
 
-I tested earlier versions by stopping Nginx, requesting a missing URL and temporarily moving the index file. In the last case Nginx stayed active but HTTPS returned 403. After restoring the file, the check returned to OK without restarting Nginx.
+[Saved Bash script](health-check.sh)
 
-![HTTP failure and recovery](evidence/http-failure-recovery.png)
-
-I also scheduled a five-check script every 15 minutes using Cron and checked its execution in journalctl.
-
-[Scheduled check](evidence/cron-check.png)
-
-The exact saved version still needs to be tested again. It checks locally, so it does not prove that the Windows client can reach the site. curl -f does not require exactly HTTP 200. It reports problems but does not repair services or send alerts.
+The exact saved version still needs retesting. Local checks do not prove Windows can reach the site; curl -f does not require exactly HTTP 200. The script reports problems but does not repair services or send alerts.
 
 ## Backup
 
-I copied the Nginx configuration and website files using cp -a, compared the copies with diff -qr and restored them to an isolated test location.
+I copied Nginx configuration and website files using cp -a, compared the copies with diff -qr and restored them to an isolated test location. This was a file restore, not a full server or database recovery.
 
-[Backup test](evidence/backup-test.png)
+![Backup test](evidence/backup-test.png)
 
-This was a file restore, not a full server or database recovery. I will repeat it before relying on backups for application data.
+[Operations evidence](evidence/)
+
+Next I want to repeat these checks with an application running.
