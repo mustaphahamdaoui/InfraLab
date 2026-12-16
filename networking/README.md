@@ -1,29 +1,35 @@
 # Networking
 
-October 2026 — previous lab results; current setup still needs checking.
+These are my earlier lab results from October 2026. I am starting by checking the actual network again.
 
-## Addressing and routing
+## IP addressing and routing
 
-I checked the interfaces using `ip -br addr`, `networkctl status enp5s0` and Windows `ipconfig`. Ubuntu received its IPv4 address through DHCP. I enabled a reservation on the FRITZ!Box to keep the address consistent for firewall rules. I confirmed the setting was saved, but did not test lease renewal.
+Ubuntu receives its address through DHCP. I used `ip -br addr`, `networkctl status enp5s0` and Windows `ipconfig` to identify the interfaces. I set a reservation on the FRITZ!Box to keep the server address consistent. I confirmed the router saved the setting, but did not test a lease renewal.
 
-I used `arp -a`, `tracert -d`, `ip -4 route` and `ip route get` to distinguish local traffic from traffic using the gateway. I also practised /25 and /26 subnetting.
+I also used `arp -a`, `tracert -d`, `ip -4 route` and `ip route get` to distinguish local traffic from traffic using the gateway.
 
-## Connectivity and firewall
+![Route selection showing the Ethernet interface](../docs/images/network-route.png)
 
-Nginx worked locally but not from Windows. UFW blocked TCP 80. I added a rule for the Windows test computer and later restricted TCP 443 the same way.
+*The output shows the interface selected by Linux for a destination. Addresses are redacted. I also practised /25 and /26 subnetting.*
 
-I removed broad IPv4 and IPv6 SSH allow rules, leaving client-specific IPv4 rules for SSH, HTTP and HTTPS. A new IPv4 SSH connection worked and the HTTPS site remained reachable. I did not test denied access from another client or recheck IPv6.
+## Firewall configuration
 
-## Troubleshooting: one-way ping
+The Nginx page worked locally but not from Windows. UFW was blocking inbound TCP 80. I added a rule for the Windows test computer and later restricted TCP 443 the same way.
 
-Windows could ping Ubuntu, but Ubuntu could not ping Windows. The Windows inbound ICMPv4 Echo Request rule had the wrong address scope. I corrected it to use Ubuntu as the remote/source address. Ubuntu then received four of four replies.
+I also removed broad IPv4 and IPv6 SSH allow rules, leaving IPv4 rules for my Windows client on ports 22, 80 and 443. A fresh SSH connection and HTTPS request worked from Windows.
 
-This confirmed ICMP reachability, not SSH or HTTPS access.
+![UFW rules for HTTP, HTTPS and SSH](../docs/images/network-firewall.png)
 
-![Ping after correcting the firewall rule](evidence/icmp-after.png)
+*The three allow rules are visible, with source addresses hidden. I did not test denied access from a second client.*
 
-[Network evidence](evidence/)
+## Troubleshooting: ping worked in only one direction
 
-## Next
+Windows could ping Ubuntu, but Ubuntu could not ping Windows. The Windows inbound ICMPv4 Echo Request rule had the wrong address scope. I corrected the rule to use Ubuntu as the remote/source address.
 
-Check the interfaces, addresses, routes and service access again. Capture traffic between Windows and Ubuntu and explain the packet path. Practise VLANs and routing protocols in a separate simulation where extra equipment is needed.
+![Four successful ping replies](../docs/images/network-ping-recovery.png)
+
+*Result: 4 packets sent, 4 received, 0% packet loss. This confirmed ICMP connectivity, not access to every service.*
+
+## Current task
+
+Recheck addresses, routes and connectivity. Then capture traffic between Windows and Ubuntu and explain how a packet reaches the server. Exercises requiring VLANs or extra routers will use a separate simulator.

@@ -1,54 +1,52 @@
-# Architecture and deployment plan
+# Architecture
 
-## Existing lab — last recorded in October 2026
+## Existing setup
 
-![My physical server](server.jpg)
+![The physical Ubuntu server and home router](images/server.jpg)
 
-| Device | Role |
+I reused an old PC as a physical Ubuntu server. My Windows PC is the client and the FRITZ!Box supplies DHCP and the default gateway. Both computers are on the home LAN.
+
+| Component | Last recorded configuration |
 | --- | --- |
-| FRITZ!Box | Router, default gateway and DHCP |
-| Windows PC | Client and remote administration |
-| Physical Ubuntu server | OpenSSH, UFW and Nginx |
-
-Ubuntu used DHCP on Ethernet (enp5s0), with a reservation on the router. Windows and Ubuntu shared the home LAN. Local traffic between devices on the same subnet does not need to be routed through the default gateway.
-
-| Service | Last recorded configuration |
-| --- | --- |
-| SSH | TCP 22, access from the Windows test client |
-| HTTP | TCP 80, redirect to HTTPS |
-| HTTPS | TCP 443, self-signed certificate for infra.test |
-| Website | /var/www/infralab/index.html |
+| Ubuntu network | Ethernet (enp5s0), IPv4 via DHCP reservation |
+| Firewall | UFW, client-specific IPv4 rules for SSH and web traffic |
+| SSH | TCP 22 |
+| Nginx | TCP 80 redirects to HTTPS on TCP 443 |
+| Local website | infra.test, static HTML in /var/www/infralab |
 | Name resolution | Windows hosts file |
-| Firewall | Client-specific IPv4 allow rules for SSH and web traffic after later October changes |
+| TLS | Self-signed certificate, explicitly supplied to curl |
 
-The earlier SSH rules were broader; I later restricted them and tested a new connection. I did not test denied access from a second client. The running setup has not been rechecked, and the saved Nginx files retain their original server paths.
+The last records are from October–early November 2026. I still need to confirm the current configuration. The server is a local lab, not a production or public-facing deployment.
 
-## Next deployment — planned, not implemented
+## Next deployment
 
-The aim is one small local application with persistent data, using the existing server. A simple internal device inventory or a project from my application-development degree is a possible choice. The application and stack are still undecided.
+I want to host a small application with persistent data on the same server. The application and technology stack have not been selected yet.
 
-```mermaid
-flowchart LR
-    C["Windows browser"]
-    subgraph HOST["Same Ubuntu server · proposed deployment"]
-        N["Nginx reverse proxy"]
-        A["Web application"]
-        D["Database"]
-        N -->|"Internal HTTP"| A
-        A -->|"Local database access"| D
-    end
-    C -->|"HTTPS"| N
+```text
+Windows browser
+       | HTTPS
+       v
++------- Ubuntu Server -------+
+| Nginx reverse proxy          |
+|          | local HTTP       |
+|          v                  |
+| Web application (planned)   |
+|          | data access      |
+|          v                  |
+| Database (planned)          |
++-----------------------------+
 ```
 
-Initially the application stays on the home network. No Internet-facing service, extra server, virtual machines or containers are required for this first deployment.
+The reverse-proxy configuration is also planned; the existing Nginx site serves static HTML.
 
-| Deliverable | How I will check it |
+| Step | Result I want to demonstrate |
 | --- | --- |
-| Network and server baseline | Confirm addresses, route selection and client access; explain observed packet traffic |
-| Working application | Use the application from Windows, write data and verify it persists after restart |
-| Service operations | Detect a controlled fault, inspect logs, restore a test backup and verify recovery |
-| Repeatable deployment | Reproduce the setup from versioned instructions and configurations |
+| Network | Explain packet paths and verify client-to-server access |
+| Linux | Manage the services, logs, permissions and storage |
+| Application | Use it from Windows and verify data persists after restart |
+| Operations | Detect a failure and restore a test backup |
+| Deployment | Reproduce the setup using documented commands or automation |
 
-Add automation, containers or cloud only when they help operate this service. The detailed networking and Linux study plan stays outside this repository. Simulated networking exercises will be clearly separated from the physical network.
+I'll add containers or cloud only when they help run this application. The detailed study plan is separate from GitHub.
 
-[Original October records](https://github.com/mustaphahamdaoui/InfraLab/tree/b889ac77245c44082c7b38bc908bff183a96efac) preserve the full earlier lab history and practice scripts.
+[Original lab records](https://github.com/mustaphahamdaoui/InfraLab/tree/b889ac77245c44082c7b38bc908bff183a96efac) preserve the full earlier work, including guided exercises and additional screenshots.

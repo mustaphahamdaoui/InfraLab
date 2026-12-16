@@ -1,34 +1,36 @@
 # Homelab
 
-I set up a spare PC running Ubuntu Server as a local web server. My first service was an Nginx test website over HTTPS. I'm building on that setup to host a small application and learn how to operate the network and server it depends on.
+I'm a computer science student in Brussels. I turned a spare PC into an Ubuntu server and set up a local website over HTTPS. I'm using the same server to learn networking, Linux and application deployment.
 
-## Architecture
+## Lab architecture
 
-```mermaid
-flowchart LR
-    subgraph LAN["Home LAN · FRITZ!Box provides DHCP and gateway"]
-        W["Windows PC"]
-        subgraph HOST["Physical Ubuntu server · UFW firewall"]
-            N["Nginx · Static website"]
-            S["OpenSSH"]
-        end
-        W -->|"HTTP 80 / HTTPS 443"| N
-        W -->|"SSH 22"| S
-    end
+```text
+             FRITZ!Box
+           Gateway / DHCP
+                 |
+              Home LAN
+             /        \
+      Windows PC     Ubuntu Server
+       (client)      - UFW firewall
+                     - SSH :22
+                     - Nginx :80/:443
+                         -> Static website
 ```
 
-Last documented in October 2026; I still need to retest the running setup. [Architecture and next deployment](docs/architecture.md)
+The Windows PC accesses the website and manages the server through SSH. This is the setup recorded in autumn 2026, not a fresh inspection.
 
-## Project files
+## What I've tested
 
-| Area | What I tested |
+| Area | Result |
 | --- | --- |
-| [networking/](networking/README.md) | DHCP reservation, routing and client access; investigated a one-way ping problem |
-| [server/](server/README.md) | Linux administration, Nginx configuration and HTTPS |
-| [operations/](operations/README.md) | Service health checks and an isolated file restore |
+| [Networking](networking/README.md) | Reserved an IP address, checked routes and diagnosed a one-way ping problem |
+| [Server](server/README.md) | Set up SSH, file permissions and a local HTTPS website |
+| [Operations](operations/README.md) | Detected an HTTP failure with a Bash check; tested file backup and restore |
 
-## Next milestone
+## Next step
 
-Recheck the network and service access, then deploy a web application with persistent data on the same server. The application and database are not implemented yet.
+Recheck the network and server, then host a small web application with a database. The application is still planned.
 
-I'm a computer science student in Brussels. Some earlier lab exercises were guided; I use AI for learning and documentation support. The reports explain what I tested and what remains unverified.
+[Architecture and project plan](docs/architecture.md)
+
+Some earlier exercises were guided. AI has assisted my learning and documentation; the reports distinguish my lab results from work I haven't verified.

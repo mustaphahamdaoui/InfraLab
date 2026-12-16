@@ -1,27 +1,46 @@
-# Server administration
+# Server
 
-October 2026 — previous lab exercises, pending revalidation.
+Previous lab work, October 2026. The live server still needs rechecking.
 
-## Administration
+## Linux administration
 
-I used SSH from Windows to manage Ubuntu and inspected ssh.service and ssh.socket to understand socket activation.
+I used SSH from Windows to manage Ubuntu and examined ssh.service and ssh.socket to understand socket activation.
 
-I created a test user (labreader) and group (devs) for a root-owned directory at /srv/infralab-share. The directory mode was 750 and the test file mode was 640. I confirmed the test user could read it while my normal account could not. I did not repeat the final write-denial test.
+I created a test user (labreader) and group (devs) for a root-owned directory at /srv/infralab-share. The directory mode was 750 and the test file mode was 640.
 
-I investigated a systemd 200/CHDIR error, restored a missing ExecStart and removed an incorrect WorkingDirectory override. I also inspected Nginx logs and journalctl, found a CPU-intensive test process with ps and top (it timed out before I stopped it), and removed a 1 GiB test file in /var/tmp. Disk usage returned to about 8 GiB used on the root filesystem.
+![Read access for the test user and denied access for the normal account](../docs/images/server-permissions.png)
 
-## Troubleshooting: port conflict
+*The test user could read the file; my normal account received Permission denied. I did not repeat the final write-denial test.*
 
-A temporary service reported Address already in use on 127.0.0.1:18765. I used `ss`, `ps` and `systemctl status` with the PID to find the unit owning the listening python3 process.
+I also investigated a systemd 200/CHDIR error, restored a missing ExecStart and removed the incorrect WorkingDirectory override. I practised inspecting logs, CPU usage and disk space, including removing a 1 GiB test file in /var/tmp.
 
-I stopped the conflicting temporary unit, started the reporting service and verified the expected listener.
+## Web service
 
-The fault was created by an AI-generated training script and I received help during parts of the diagnosis. I want to repeat this independently.
+I configured Nginx to serve a static website at infra.test. The name was mapped to the server's address in the Windows hosts file. Port 80 redirects to HTTPS on port 443.
 
-![Recovered listener](evidence/port-recovered.png)
+The self-signed certificate includes DNS:infra.test in its SAN. I copied the public certificate to Windows with SCP; the private key remained on Ubuntu.
 
-[Linux evidence](evidence/)
+| Test from Windows | Result |
+| --- | --- |
+| HTTP request | 301 redirect to HTTPS |
+| HTTPS with default trust | Untrusted-root error |
+| HTTPS with the public certificate supplied to curl | Expected HTML returned |
+| HTTP with redirect following and certificate verification | Website returned |
 
-## Hosted service
+![HTTPS response with certificate verification and the default-trust error](../docs/images/server-https.png)
 
-[Nginx configuration and HTTPS tests](nginx/README.md) — the original static website. A backend and database will be added when deployed.
+*The certificate worked when supplied explicitly to curl. Windows did not trust it system-wide.*
+
+[Saved Nginx configuration](nginx/infralab.conf) · [Test page](nginx/index.html)
+
+## Troubleshooting
+
+In a guided exercise, a temporary service failed with Address already in use on 127.0.0.1:18765. I used ss, ps and systemctl status to trace the listener to its systemd unit. I stopped the conflicting temporary unit, started the reporting service and checked the port.
+
+![Expected loopback listener after recovery](../docs/images/server-port-recovery.png)
+
+*The screenshot shows python3 listening on 127.0.0.1:18765. The fault was introduced by an AI-generated exercise and I received help during the investigation.*
+
+I also removed a competing HTTP/HTTPS redirect in an injected Nginx exercise, but did not save a final end-to-end verification. In a separate permissions exercise I did not independently find the cause. I need to repeat these exercises without assistance before claiming independent diagnosis.
+
+The current site is static. My next deployment will add an application backend behind Nginx and persistent data.
