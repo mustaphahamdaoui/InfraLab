@@ -1,25 +1,27 @@
-# Service operations
+# Operations
 
-October 2026 · historical lab work
+October 2026
 
 ## Health checks
 
-The [saved Bash script](../scripts/health-check.sh) checks HTTPS and expected HTML, plus Nginx, SSH and Cron service state. It reports health and returns a failure status when a check fails. The script does not repair services.
+I worked on a Bash script to check HTTPS, the expected page content and the state of Nginx, SSH and Cron.
 
-Earlier versions were tested under normal conditions, deliberately stopped Nginx, a nonexistent URL returning 404 and a temporarily moved index file returning 403 while Nginx remained active. Restoring the file returned the health check to OK without restarting Nginx.
+[Saved script](health-check.sh)
 
-![HTTP 403 and recovery](evidence/10_http_403_failure_and_recovery.png)
+I tested earlier versions by stopping Nginx, requesting a missing URL and temporarily moving the index file. In the last case Nginx stayed active but HTTPS returned 403. After restoring the file, the check returned to OK without restarting Nginx.
 
-The October 23–24 log records HTTPS failure and recovery with exit codes 1 and 0. The final October log records a five-check script scheduled every 15 minutes via Cron, with execution confirmed in journalctl.
+![HTTP failure and recovery](evidence/http-failure-recovery.png)
 
-[Scheduled execution evidence](evidence/monitoring-cron.png)
+I also scheduled a five-check script every 15 minutes using Cron and checked its execution in journalctl.
 
-The exact saved script has not been independently retested in its repository form. `curl -f` does not enforce exactly HTTP 200; local checks do not prove availability from another machine. The script includes a 10-second curl timeout, but no external alert delivery or automatic recovery. Socket-activated SSH may also require a more appropriate health criterion than service state alone.
+[Scheduled check](evidence/cron-check.png)
 
-## Backup and recovery
+The exact saved version still needs to be tested again. It checks locally, so it does not prove that the Windows client can reach the site. curl -f does not require exactly HTTP 200. It reports problems but does not repair services or send alerts.
 
-Nginx configuration and website files were copied with `cp -a`, compared using `diff -qr`, then restored to an isolated test location. This was not a full server or database restore.
+## Backup
 
-![Backup evidence](evidence/backup.png)
+I copied the Nginx configuration and website files using cp -a, compared the copies with diff -qr and restored them to an isolated test location.
 
-**Next:** reproduce the saved script's behavior, verify client-side service checks and repeat the restore procedure before relying on it for application data.
+[Backup test](evidence/backup-test.png)
+
+This was a file restore, not a full server or database recovery. I will repeat it before relying on backups for application data.

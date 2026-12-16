@@ -1,15 +1,15 @@
-# Network access and firewall rules
+# Firewall and connectivity
 
-October 2026 · historical lab configuration
+October 2026
 
-Initially Windows could ping Ubuntu but not the reverse. Correcting the source scope of the Windows ICMPv4 inbound rule restored four of four replies. [Investigation](../incidents/icmp-firewall.md).
+Nginx worked on Ubuntu but was not reachable from Windows. UFW was blocking inbound TCP 80. I added a rule for the Windows test computer and later restricted TCP 443 in the same way.
 
-Nginx initially responded locally but not from Windows. UFW was denying inbound TCP 80. I added a web rule restricted to the Windows test computer and later applied the approach to TCP 443. [HTTP firewall evidence](evidence/07-ufw-http-client-only.png).
+[HTTP firewall rule](evidence/http-firewall.png)
 
-During the next lab session I removed the broad IPv4/IPv6 SSH allow rules, leaving client-specific IPv4 allow rules for SSH, HTTP and HTTPS. A fresh IPv4 SSH connection and HTTPS request from Windows succeeded.
+I later removed the general IPv4 and IPv6 SSH allow rules, leaving IPv4 rules for my Windows client on SSH, HTTP and HTTPS. A new IPv4 SSH connection worked, and I could still reach the HTTPS site.
 
-![Recorded UFW rules](evidence/week02-ssh-ufw-restricted.png)
+![Client-specific UFW rules](evidence/ufw-rules.png)
 
-The negative test from a second client was not performed. The current policy and IPv6 behavior need rechecking.
+I did not test a connection from another client to prove it was blocked. I also need to recheck the current rules and IPv6 access.
 
-For later diagnosis I used `Test-NetConnection` on TCP 443 and distinguished hosts-file resolution from DNS. See the [web service report](../nginx/README.md) for certificate and hostname tests.
+[One-way ping investigation](icmp-firewall.md) · [Nginx HTTPS tests](../services/nginx/README.md)

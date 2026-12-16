@@ -1,20 +1,24 @@
-# Linux administration
+# Linux
 
-October 2026 · historical lab work, pending revalidation
+October 2026
 
-| Area | Work performed |
-| --- | --- |
-| Remote access | SSH from Windows; inspected ssh.service and ssh.socket |
-| Permissions | Created labreader and devs group; root-owned share with directory mode 750 and test file 640 |
-| Services | Investigated a simulated systemd 200/CHDIR error and recovered a temporary service after removing a bad WorkingDirectory drop-in |
-| Logs | Examined Nginx access/error logs and journal entries; a 404 did not necessarily appear in error.log |
-| Processes | Used ps and top to identify a CPU-intensive test process; it timed out before I stopped it |
-| Storage | Found and removed a controlled 1 GiB test file in /var/tmp; root filesystem usage returned to approximately 8 GiB used |
+I used SSH from Windows to manage the Ubuntu server. I looked at ssh.service and ssh.socket to understand why a service can start on demand.
 
-[SSH socket evidence](evidence/06-ssh-socket-active.png) · [Group access test](evidence/week02-group-access-check.png)
+[SSH socket output](evidence/ssh-socket.png)
 
-The access test confirmed labreader could read the file and my normal account could not. The final write denial was not retested. The systemd exercise included an accidental ExecStart removal, which was restored before recovering the unit.
+## Permissions
 
-A related [port-conflict investigation](../incidents/port-conflict.md) shows how a listener was traced back to its owning service. The diagnosis was partly guided.
+I created a test user (labreader) and group (devs) for a root-owned directory at /srv/infralab-share. The directory mode was 750 and the test file mode was 640. I confirmed the test user could read the file and my normal account could not. I did not repeat the final write-denial test.
 
-The next Linux milestone will revalidate the actual server and prepare it to host an application.
+[Group access test](evidence/group-access.png)
+
+## Services, logs and resources
+
+- Investigated a systemd 200/CHDIR error in a test service. Restored a missing ExecStart and removed the incorrect WorkingDirectory override.
+- Used Nginx access/error logs and journalctl to inspect service behavior.
+- Used ps and top to identify a CPU-intensive test process; it timed out before I stopped it.
+- Found and removed a 1 GiB test file in /var/tmp. Disk usage returned to about 8 GiB used on the root filesystem.
+
+[Port conflict investigation](port-conflict.md)
+
+These are earlier learning exercises, not a fresh audit of the server. I will revisit them during Linux administration.

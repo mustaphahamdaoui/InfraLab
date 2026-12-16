@@ -1,15 +1,15 @@
-# LAN addressing and routing
+# IP addressing and routing
 
-October 2026 · historical configuration and observations
+October 2026
 
-The Ubuntu server used DHCPv4 on Ethernet. I identified its interface with `ip -br addr` and `networkctl status enp5s0`, then identified the Windows LAN interface with `ipconfig`. A reservation for the server was enabled on the FRITZ!Box so its address would remain consistent for client-specific firewall rules.
+I checked the interfaces on Ubuntu with `ip -br addr` and `networkctl status enp5s0`, and on Windows with `ipconfig`. Ubuntu received its IPv4 address through DHCP.
 
-This is a router-side DHCP reservation, not a manually configured static IP. I confirmed the setting remained selected; lease renewal or reboot was not tested.
+I enabled an IPv4 reservation on the FRITZ!Box to keep the server address consistent for firewall rules. This is not a static address configured on Ubuntu. I checked that the router saved the setting, but did not test a lease renewal.
 
-[Ubuntu interface](evidence/01-ubuntu-dhcp-networkctl.png) · [Router reservation](evidence/02-router-dhcp-reservation.png)
+[Interface output](evidence/ubuntu-interface.png) · [DHCP reservation](evidence/dhcp-reservation.png)
 
-Later routing exercises used `arp -a`, `tracert -d`, `ip -4 route` and `ip route get` to distinguish local traffic from default-gateway traffic. I also practised /25 and /26 subnetting.
+Later I used `arp -a`, `tracert -d`, `ip -4 route` and `ip route get` to look at local traffic versus traffic using the gateway. I practised /25 and /26 subnetting.
 
-![Routing observation](evidence/routing-redacted.png)
+![Route selection](evidence/route-selection.png)
 
-**Next:** verify the current address, prefix, gateway and route selection. No enterprise routing protocol or VLAN configuration is claimed here.
+I need to check the current addresses, prefixes and routes before updating this report.

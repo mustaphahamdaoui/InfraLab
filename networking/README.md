@@ -1,20 +1,17 @@
 # Networking
 
-Network configuration and diagnostics for the physical application-hosting environment. This is the current study and implementation area.
+This is the network behind my Ubuntu server and future application.
 
-## Documented work
+## October 2026 work
 
-| Area | Report |
-| --- | --- |
-| Address assignment and routing | [LAN addressing and routing](addressing-and-routing.md) |
-| Host reachability and firewall policies | [Network access and firewall rules](connectivity.md) |
-| One-way ICMP traffic | [ICMP firewall investigation](../incidents/icmp-firewall.md) |
-| Name resolution, HTTP and TLS | [Web service configuration](../nginx/README.md) |
+- [IP addressing and routing](addressing-and-routing.md) — DHCP reservation and local versus gateway traffic.
+- [Firewall and connectivity](connectivity.md) — SSH and web access from Windows.
+- [One-way ping investigation](icmp-firewall.md) — Windows Firewall rule scope.
 
-## Next experiment: network baseline
+I also tested name resolution and HTTPS; see the [Nginx setup](../services/nginx/README.md).
 
-Identify the Windows and Ubuntu interfaces, IP prefixes and gateways. Predict the path of a local packet and one destined outside the subnet. Observe Ethernet/IP/ICMP and any ARP exchange with a suitable packet capture. Compare the prediction against observed traffic and record a new dated report.
+## Current work
 
-Use read-only checks first. Additional switching, VLAN and dynamic-routing exercises should use isolated simulations rather than disturb the home router. Publish only actual results, with the configuration and relevant redacted evidence beside the report.
+First I need to check the interfaces, addresses, routes and service access again. Then I want to capture traffic between Windows and Ubuntu and explain the packet path.
 
-October 2026 results below are historical and need revalidation; no new tests are claimed.
+I'll add new reports here as I finish useful exercises. VLANs and routing protocols that require extra equipment will be practised in a separate simulation, not by changing the home router.

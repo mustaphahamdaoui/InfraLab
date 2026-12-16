@@ -1,37 +1,40 @@
-# Homelab — Application Infrastructure
+# Homelab
 
-A physical Ubuntu server on my home network, built as an environment to host and operate applications. The first deployment was an Nginx test site over HTTPS. The next step is to revalidate the network and server, then deploy a web application with persistent data.
+I'm a computer science student in Brussels. I use a spare PC running Ubuntu Server to learn how to host an application and look after the server and network it runs on.
 
-## Architecture
+## Setup
 
 ```mermaid
 flowchart LR
-    W[Windows client] --- LAN[Home LAN / FRITZ!Box]
-    LAN --- U[Ubuntu Server]
+    W[Windows PC] --- R[FRITZ!Box / LAN]
+    R --- U[Ubuntu Server]
     U --- N[Nginx / HTTPS]
     N --- H[Static test page]
-    N -. planned .-> A[Application backend]
-    A -. planned .-> D[Database]
 ```
 
-[Physical setup and service details](docs/architecture.md) · [Server photo](docs/Server.jpg)
+[Lab setup and server photo](docs/setup.md)
 
-## Technical portfolio
+## What I've worked on
 
-| Area | Documented work |
+| Area | Work |
 | --- | --- |
-| [Networking](networking/README.md) | DHCP reservation, routing, ICMP and TCP connectivity, client-scoped firewall rules |
-| [Linux administration](linux/README.md) | SSH, permissions, systemd, logs, storage and process diagnostics |
-| [Web services](nginx/README.md) | Nginx virtual host, HTTPS, certificate verification and redirects |
-| [Operations](operations/README.md) | Bash health checks, scheduled execution, backup and isolated restore |
-| [Troubleshooting](incidents/README.md) | Connectivity failures, redirect loop and service port conflict |
+| [Networking](networking/README.md) | DHCP reservation, routing, firewall rules and connection tests |
+| [Linux](linux/README.md) | SSH, file permissions, services and logs |
+| [Web hosting](services/nginx/README.md) | Nginx, local hostname, HTTPS and redirects |
+| [Operations](operations/README.md) | Bash health checks, scheduled tasks and backup tests |
 
-The linked work comes from October 2026 lab records and is pending revalidation. Injected failures and guided investigations are identified in the reports. No application backend, database or production deployment is claimed yet.
+## Troubleshooting
 
-## Current milestone
+- [Ping worked in only one direction](networking/icmp-firewall.md)
+- [A service could not bind to its port](linux/port-conflict.md)
+- [HTTP and HTTPS redirect loop](services/nginx/redirect-loop.md)
 
-**Networking:** establish a fresh network baseline, capture traffic between the client and server, and verify service reachability. New practical results will be added to [networking/](networking/README.md).
+These reports describe experiments from October 2026 on my home lab. Some were guided exercises; the reports explain the help I received and what I could verify.
 
-[Project milestones](ROADMAP.md)
+## Next steps
 
-Computer science bachelor's student in Brussels, preparing for an IT internship in February 2028.
+I'm reviewing the network setup and practising packet analysis before continuing with Linux. My next deployment goal is a small web application with a database on the same server.
+
+[Project plan](docs/project-plan.md)
+
+This is a local student project, not a production service. I use AI for learning and documentation support. I don't claim generated exercises or unverified results as independent work.
