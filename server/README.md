@@ -1,4 +1,4 @@
-# Linux
+# Server administration
 
 October 2026 — previous lab exercises, pending revalidation.
 
@@ -21,3 +21,7 @@ The fault was created by an AI-generated training script and I received help dur
 ![Recovered listener](evidence/port-recovered.png)
 
 [Linux evidence](evidence/)
+
+## Hosted service
+
+[Nginx configuration and HTTPS tests](nginx/README.md) — the original static website. A backend and database will be added when deployed.

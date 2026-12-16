@@ -1,33 +1,34 @@
 # Homelab
 
-I'm a computer science student in Brussels. I use a spare PC running Ubuntu Server to host services and learn networking, Linux and troubleshooting.
+I set up a spare PC running Ubuntu Server as a local web server. My first service was an Nginx test website over HTTPS. I'm building on that setup to host a small application and learn how to operate the network and server it depends on.
 
 ## Architecture
 
-```text
-             FRITZ!Box
-          Gateway / DHCP
-                 |
-             Home LAN
-             /      \
-     Windows PC    Ubuntu Server
-       Client      ├─ UFW firewall
-                   ├─ SSH (22)
-                   └─ Nginx (80/443)
-                        └─ Test website
+```mermaid
+flowchart LR
+    subgraph LAN["Home LAN · FRITZ!Box provides DHCP and gateway"]
+        W["Windows PC"]
+        subgraph HOST["Physical Ubuntu server · UFW firewall"]
+            N["Nginx · Static website"]
+            S["OpenSSH"]
+        end
+        W -->|"HTTP 80 / HTTPS 443"| N
+        W -->|"SSH 22"| S
+    end
 ```
 
-[Server photo and setup](docs/setup.md)
+Last documented in October 2026; I still need to retest the running setup. [Architecture and next deployment](docs/architecture.md)
 
-## Project
+## Project files
 
-| Area | Work |
+| Area | What I tested |
 | --- | --- |
-| [Networking](networking/README.md) | IP addressing, routing, firewall and connectivity |
-| [Linux](linux/README.md) | SSH, permissions, services and logs |
-| [Web hosting](services/nginx/README.md) | Nginx, HTTPS and redirects |
-| [Operations](operations/README.md) | Health checks, scheduled tasks and backup |
+| [networking/](networking/README.md) | DHCP reservation, routing and client access; investigated a one-way ping problem |
+| [server/](server/README.md) | Linux administration, Nginx configuration and HTTPS |
+| [operations/](operations/README.md) | Service health checks and an isolated file restore |
 
-**Next:** check the existing network and server, then host a web application with a database on the same machine.
+## Next milestone
 
-The diagram and reports describe the October 2026 lab setup; I have not retested it yet. The application and database are planned. Some exercises were guided; I use AI for learning and documentation support.
+Recheck the network and service access, then deploy a web application with persistent data on the same server. The application and database are not implemented yet.
+
+I'm a computer science student in Brussels. Some earlier lab exercises were guided; I use AI for learning and documentation support. The reports explain what I tested and what remains unverified.
