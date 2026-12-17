@@ -1,82 +1,50 @@
-# InfraLab — Evolving Infrastructure Engineering Homelab
+# InfraLab
 
-**Linux • Networking • Automation • Cloud • Security**
+I'm a computer science student in Brussels. I turned a spare PC into an Ubuntu server and set up a local website over HTTPS. I'm using the same server to learn networking, Linux and application deployment.
 
-## About the Project
+## Current build · Order 58
 
-InfraLab is a long-term infrastructure engineering project designed to grow continuously as my technical skills develop.
+A warehouse scanner retries a stock movement. The service can return HTTP 200 while the balance is wrong. The first exercise is to trace a failed connection, then check the number behind the response.
 
-The project starts with a physical Linux server and a local network.
+Run this from the repository root with Python 3 on Ubuntu. The exercise only listens on the local machine and uses fictional data.
 
-![Server](./docs/evidence/Server.jpg)
+```bash
+python3 lab
+```
 
-Over time, the same infrastructure will evolve into a realistic, production-like environment hosting useful applications, databases, and services.
+[Start the lab](lab/README.md) · [Sample scans](lab/scans.csv) · [Stock calculation](lab/stock.py)
 
-The long-term objective is to understand how infrastructure behaves under pressure, identify bottlenecks, improve reliability, and progressively integrate cloud technologies and security engineering.
+The starter code has deliberate faults. The checks are practice targets. A persistent database and deployment behind Nginx are still planned.
 
-**One infrastructure. Continuous improvement.**
+## Lab architecture
 
-## Mission
+```text
+             FRITZ!Box
+           Gateway / DHCP
+                 |
+              Home LAN
+             /        \
+      Windows PC     Ubuntu Server
+       (client)      - UFW firewall
+                     - SSH :22
+                     - Nginx :80/:443
+                         -> Static website
+```
 
-InfraLab is built around five principles:
+The Windows PC accesses the website and manages the server through SSH. This is the setup recorded in autumn 2026, not a fresh inspection.
 
-- **Build:** Create and maintain working infrastructure.
-- **Understand:** Learn why technologies and configurations work.
-- **Troubleshoot:** Investigate failures and identify root causes.
-- **Improve:** Upgrade existing systems instead of constantly starting new projects.
-- **Document:** Record architectural decisions, technical improvements, and lessons learned.
+## Earlier lab results
 
-## Infrastructure Evolution
+| Area | Result |
+| --- | --- |
+| [Networking](networking/README.md) | Reserved an IP address, checked routes and diagnosed a one-way ping problem |
+| [Server](server/README.md) | Set up SSH, file permissions and a local HTTPS website |
+| [Operations](operations/README.md) | Detected an HTTP failure with a Bash check; tested file backup and restore |
 
-The following areas represent the long-term direction of InfraLab, not a list of completed technologies.
+## Next step
 
-| Area | Engineering Focus |
-|---|---|
-| Linux Systems | Administration, services, storage, permissions, processes |
-| Networking | TCP/IP, routing, DNS, firewalls, troubleshooting |
-| Reliability | Monitoring, logging, backups, incident response |
-| Automation | Bash, Python, configuration management |
-| Containers | Docker, application deployment, service management |
-| Cloud | Microsoft Azure, hybrid infrastructure, Infrastructure as Code |
-| Security | Identity management, access control, hardening, cloud security |
+Recheck the Ubuntu network path, fix the scanner checks and repeat the same order after a clean restart.
 
-Technologies are introduced gradually when they provide a meaningful improvement to the existing infrastructure.
+[Architecture and project plan](docs/architecture.md)
 
-## Engineering Approach
-
-Each significant improvement follows a consistent process:
-
-1. Identify a technical need or problem.
-2. Understand the underlying concepts.
-3. Design and implement a solution.
-4. Test and verify the results.
-5. Document the decisions and lessons learned.
-
-InfraLab is not a collection of disconnected tutorials. It is one continuously evolving engineering environment.
-
-## Documentation
-
-The repository is organized around:
-
-- **ROADMAP.md** — Long-term development plan and milestones.
-- **docs/** — Architecture, configurations, and engineering decisions.
-- **incidents/** — Troubleshooting investigations and incident reports.
-- **scripts/** — Automation tools developed as the project evolves.
-
-## Project Status
-
-**Active development**
-
-This is a personal learning environment, not a production infrastructure.
-
-## Career Objective
-
-I'm a Computer Science bachelor's student specializing in Application Development in Brussels, Belgium.
-
-Through InfraLab, I'm developing practical skills in infrastructure engineering, troubleshooting, and automation, with the long-term goal of working in Cloud Engineering and Cloud Security.
-
-I'm preparing for an IT internship in Belgium in 2027.
-
----
-
-*InfraLab is an ongoing engineering journey. The infrastructure, documentation, and technical capabilities will continue evolving over time.*
+Some earlier exercises were guided. The new practice harness and documentation were prepared with AI assistance. The earlier reports describe experiments on my own equipment.
