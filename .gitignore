@@ -1,0 +1,35 @@
+# Local practice, raw captures and personal notes
+.local/
+*.pcap
+*.pcapng
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+id_rsa
+id_ed25519
+.azure/
+
+# Python, data and build products
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.sqlite*
+*.db
+*.db-*
+
+# Infrastructure state and inputs
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+*.tfvars.json

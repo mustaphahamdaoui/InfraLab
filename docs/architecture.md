@@ -18,9 +18,15 @@ I reused an old PC as a physical Ubuntu server. My Windows PC is the client and 
 
 The last records are from October–early November 2026. I still need to confirm the current configuration. The server is a local lab, not a production or public-facing deployment.
 
+## Local application exercise
+
+The [Order 58 lab](../lab/README.md) runs separately from the static website. A Python client reaches a temporary HTTP listener on loopback. The server reads fictional scans from CSV and asks a Python function for the remaining stock. A separate exercise runs a SQL query against a fresh SQLite database in memory.
+
+These checks make no changes to the router, firewall, SSH, Nginx or its certificate. The temporary server is for local practice only.
+
 ## Next deployment
 
-I want to host a small application with persistent data on the same server. The application and technology stack have not been selected yet.
+The next step is a tested application with persistent stock movements. Before connecting it to Nginx, verify a retry, an invalid request and the balance after restarting. The lab HTTP server stays local.
 
 ```text
 Windows browser
